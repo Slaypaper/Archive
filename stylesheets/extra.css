@@ -42,3 +42,9 @@ body, input, select, textarea, kbd, code, pre, .md-typeset, .md-nav, .md-header,
 [data-md-color-scheme="slate"] .md-header { background: #1d2026; color: #e6e6e6; }
 [data-md-color-scheme="slate"] .archive-settings__panel { color: #e6e6e6; background: #23272e; border-color: #3a3f48; }
 [data-md-color-scheme="slate"] .archive-settings__select { color: #e6e6e6; background: #16181d; border-color: #4a505a; }
+
+/* Smaller buttons */
+.md-typeset .md-button {
+    padding: 0.3em 1em;
+    font-size: 0.75rem;
+}
