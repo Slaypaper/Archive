@@ -15,11 +15,13 @@ theme:
 
 nav:
   - index.md
+  - versions.md
 
 markdown_extensions:
   - pymdownx.details
   - pymdownx.superfences
   - admonition
+  - attr_list
 
 plugins:
   - search
