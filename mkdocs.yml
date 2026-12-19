@@ -1,0 +1,32 @@
+site_name: Slaypaper Archive
+site_url: https://slaypaper.github.io/archive/
+use_directory_urls: false
+theme:
+  name: material
+  font: false
+  palette:
+    primary: white
+    accent: blue
+  features:
+    - navigation.sections
+    - navigation.expand
+    - toc.integrate
+    - navigation.footer
+
+nav:
+  - index.md
+
+markdown_extensions:
+  - pymdownx.details
+  - pymdownx.superfences
+  - admonition
+
+plugins:
+  - search
+  - awesome-pages
+  - git-revision-date-localized:
+      type: date
+      enable_creation_date: true
+
+extra_css:
+  - stylesheets/extra.css
