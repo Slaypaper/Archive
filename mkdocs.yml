@@ -34,3 +34,6 @@ extra_css:
 
 extra_javascript:
   - javascripts/settings.js
+
+extra:
+  generator: false
