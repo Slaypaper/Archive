@@ -1,0 +1,9 @@
+body, input, select, textarea, kbd, code, pre, .md-typeset, .md-nav, .md-header, .md-footer, h1, h2, h3, h4, h5, h6, p, li, a, span, strong, em {
+    font-family: var(--archive-font) !important;
+}
+
+:root {
+    --archive-font: 'Times New Roman', Times, Baskerville, Georgia, serif;
+    --md-text-font: var(--archive-font) !important;
+    --md-code-font: var(--archive-font) !important;
+}
