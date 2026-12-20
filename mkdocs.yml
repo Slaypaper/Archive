@@ -4,7 +4,8 @@ use_directory_urls: false
 theme:
   name: material
   logo: assets/logo.svg
-  favicon: assets/favicon.png
+  favicon: assets/favicon.svg
+  custom_dir: overrides
   font: false
   palette:
     primary: white
