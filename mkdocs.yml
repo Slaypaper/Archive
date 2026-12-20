@@ -38,7 +38,9 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/lock-data.js
   - javascripts/settings.js
+  - javascripts/auth.js
   - javascripts/page-flip.browser.js
   - javascripts/flipbook.js
   - javascripts/confetti.js

@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 site/
+# Plain scans must never be committed; encrypt them with tools/lock.py
+docs/newspapers/**/*.webp
+docs/newspapers/**/*.png
+docs/newspapers/**/*.jpg

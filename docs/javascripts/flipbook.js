@@ -2,10 +2,17 @@
 (function () {
   var PAGE_W = 750, PAGE_H = 1002;   // matches the scanned page shape (1500 x 2005)
 
+  // Pages are encrypted scans (.enc). They are decrypted in the browser after sign-in into blob: URLs.
   function build(host) {
     var srcs = (host.getAttribute("data-pages") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-    if (!srcs.length || !window.St) return;
-    var urls = srcs.map(function (s) { return new URL(s, location.href).href; });
+    if (!srcs.length || !window.St || !window.ArchiveLock) return;
+    host.innerHTML = '<p class="fb__loading">Unlocking the newspaper...</p>';
+    Promise.all(srcs.map(function (s) { return window.ArchiveLock.imageUrl(new URL(s, location.href).href); }))
+      .then(function (urls) { render(host, srcs, urls); })
+      .catch(function () { host.innerHTML = '<p class="fb__loading">Could not open this newspaper. Try signing in again.</p>'; });
+  }
+
+  function render(host, srcs, urls) {
     var title = host.getAttribute("data-title") || "Newspaper";
 
     host.innerHTML =

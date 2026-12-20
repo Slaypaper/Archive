@@ -11,7 +11,7 @@ May 8, 2026 &middot; Edition #3
 
 Use the arrows, the keyboard arrow keys, or drag the page corner to flip, and tap **Zoom** to read the handwriting up close.
 
-<div class="flipbook" data-title="The Daily Slaypaper, 3rd Edition" data-pages="3rd-edition/page-01.webp,3rd-edition/page-02.webp"></div>
+<div class="flipbook" data-title="The Daily Slaypaper, 3rd Edition" data-pages="3rd-edition/page-01.enc,3rd-edition/page-02.enc"></div>
 
 ### What's inside
 

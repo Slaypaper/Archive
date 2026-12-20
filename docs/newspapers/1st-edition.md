@@ -15,7 +15,7 @@ date: 2026-12-20
 
 Welcome to the first ever issue of **The Daily Slaypaper**. Flip through it below. Use the arrows, the keyboard arrow keys, or drag the page corner, and tap **Zoom** to read the handwriting up close.
 
-<div class="flipbook" data-title="The Daily Slaypaper, 1st Edition" data-pages="1st-edition/page-01.webp,1st-edition/page-02.webp"></div>
+<div class="flipbook" data-title="The Daily Slaypaper, 1st Edition" data-pages="1st-edition/page-01.enc,1st-edition/page-02.enc"></div>
 
 ### What's inside
 

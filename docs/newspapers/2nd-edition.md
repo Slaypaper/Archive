@@ -11,7 +11,7 @@ May 7, 2026 &middot; Edition #2
 
 Use the arrows, the keyboard arrow keys, or drag the page corner to flip, and tap **Zoom** to read the handwriting up close.
 
-<div class="flipbook" data-title="The Daily Slaypaper, 2nd Edition" data-pages="2nd-edition/page-01.webp,2nd-edition/page-02.webp"></div>
+<div class="flipbook" data-title="The Daily Slaypaper, 2nd Edition" data-pages="2nd-edition/page-01.enc,2nd-edition/page-02.enc"></div>
 
 !!! note "Updated contact"
     The email address handwritten in the Tech section of page 1 has been blurred. The Slaypaper's contact email is now **harvey.slaypaper@gmail.com**.
