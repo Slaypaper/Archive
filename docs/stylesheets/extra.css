@@ -150,3 +150,7 @@ html:not(.archive-authed) .md-header { visibility: hidden; }
 /* Slaypaper logo in the header */
 .md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.7rem; width: 1.7rem; }
 [data-md-color-scheme="slate"] .md-header__button.md-logo img { filter: invert(1); }   /* logo is black; white in dark mode */
+
+/* Logo on the sign-in screen */
+.archive-login__logo { display: block; width: 64px; height: 64px; margin: 0 auto 4px; }
+[data-md-color-scheme="slate"] .archive-login__logo { filter: invert(1); }
