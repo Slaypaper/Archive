@@ -3,6 +3,8 @@ site_url: https://slaypaper.github.io/archive/
 use_directory_urls: false
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.png
   font: false
   palette:
     primary: white

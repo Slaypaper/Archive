@@ -146,3 +146,6 @@ html:not(.archive-authed) .md-header { visibility: hidden; }
     .md-nav--primary > .md-nav__list > .md-nav__item--section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 }
 [data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item--section { border-color: rgba(255, 255, 255, 0.25); }
+
+/* Slaypaper logo in the header */
+.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.7rem; width: 1.7rem; }
