@@ -4,12 +4,12 @@
 (function () {
   var SCRIPT_SRC = document.currentScript && document.currentScript.src;   // used to find assets/logo.svg
   var KEY = "archive_session";
-  var UNLOCK_MS = 3 * 60 * 1000;   // stays unlocked for 3 minutes (from sign-in) unless Lock is clicked
+  var IDLE_MS = 3 * 60 * 1000;   // locks after 3 minutes with no activity (mouse, keys, touch, scroll) or 3 minutes away from the page
   var MIN_LOADING_MS = 1500;
   var root = document.documentElement;
   var LOCK = window.ARCHIVE_LOCK || {};
   var priv = null;
-  var mem = null;   // in-memory copy of the session, used if the browser blocks sessionStorage
+  var mem = null;   // in-memory copy of the session {k, last}, used if the browser blocks sessionStorage
   var resolveReady;
   var ready = new Promise(function (r) { resolveReady = r; });
 
@@ -46,14 +46,34 @@
     location.reload();
   }
 
+  // A session is valid while the last activity was less than 3 minutes ago.
   function readSession() {
     try {
       var o = JSON.parse(sessionStorage.getItem(KEY) || "null");
-      if (o && o.k && o.exp && Date.now() < o.exp) return o;
+      if (o && o.k && o.last && Date.now() - o.last < IDLE_MS) return o;
     } catch (e) {}
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    if (mem && Date.now() < mem.exp) return mem;
+    if (mem && Date.now() - mem.last < IDLE_MS) return mem;
     return null;
+  }
+
+  // Records activity (at most once a second) so the 3 minutes start counting again from now.
+  function noteActivity() {
+    var now = Date.now();
+    if (!mem || now - mem.last < 1000) return;
+    mem.last = now;
+    try { sessionStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
+  }
+
+  function watchIdle() {
+    ["mousemove", "mousedown", "keydown", "wheel", "scroll", "touchstart", "touchmove", "click", "pointerdown"].forEach(function (ev) {
+      window.addEventListener(ev, noteActivity, { passive: true, capture: true });
+    });
+    function check() { if (!readSession()) lockNow(); }
+    setInterval(check, 1000);                                 // no on-screen countdown; this only checks quietly
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });   // coming back after 3+ minutes locks
+    window.addEventListener("pageshow", check);
+    window.addEventListener("focus", check);
   }
 
   function addSignOutButton() {
@@ -65,14 +85,8 @@
     btn.title = "Lock the archive now";
     btn.addEventListener("click", lockNow);
     header.appendChild(btn);
-    function tick() {
-      var o = readSession();
-      if (!o) { lockNow(); return; }                       // time is up: lock
-      var left = Math.max(0, Math.ceil((o.exp - Date.now()) / 1000));
-      btn.textContent = "\uD83D\uDD12 Lock (" + Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2) + ")";
-    }
-    tick();
-    setInterval(tick, 1000);
+    btn.textContent = "\uD83D\uDD12 Lock";
+    watchIdle();
     if (window.ArchiveSettings) window.ArchiveSettings.mount(header);
   }
 
@@ -136,7 +150,7 @@
       }
       priv = await importPrivate(pkcs8);
       showProgress(form, function () {
-        mem = { k: toB64(pkcs8), exp: Date.now() + UNLOCK_MS };
+        mem = { k: toB64(pkcs8), last: Date.now() };
         try { sessionStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
         showSite();
       });
@@ -146,7 +160,7 @@
   async function start() {
     var saved = readSession();
     if (saved) {
-      try { priv = await importPrivate(fromB64(saved.k)); showSite(); return; }
+      try { priv = await importPrivate(fromB64(saved.k)); mem = saved; noteActivity(); showSite(); return; }
       catch (e) { try { sessionStorage.removeItem(KEY); } catch (e2) {} }
     }
     buildLogin();
