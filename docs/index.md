@@ -27,4 +27,12 @@ This is the Slaypaper Archive, the home for Slaypaper's records, entries and ref
 
 ### What's Next
 
-The Archive has just been set up, so this welcome page is the only entry for now. New sections and pages will be added over time.
+- More newspaper editions, added as they are scanned. The newest always appears first.
+- A public announcement site. Until it is ready, the Archive stays behind the password and secret word.
+
+#### Changelog
+
+- **v1.3 Hydrogen** (December 20, 2026): added the early editions to the Archive.
+- **v1 Hydrogen** (December 19, 2026): the first release, with a welcome page, a Versions page, search, and settings.
+
+[See the full version history](versions.md)
