@@ -14,7 +14,7 @@ Use the arrows, the keyboard arrow keys, or drag the page corner to flip, and ta
 <div class="flipbook" data-title="The Daily Slaypaper, 2nd Edition" data-pages="2nd-edition/page-01.webp,2nd-edition/page-02.webp"></div>
 
 !!! note "Updated contact"
-    The email address handwritten in the Tech section of page 1 has been blurred. The Slaypaper's contact email is now **harvey.slaypaper@gmail.com**.
+    The email address handwritten in the Tech section of page 1 has been blacked out. The Slaypaper's contact email is now **harvey.slaypaper@gmail.com**.
 
 ### What's inside
 
