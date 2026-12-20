@@ -88,3 +88,22 @@ body, input, select, textarea, kbd, code, pre, .md-typeset, .md-nav, .md-header,
 [data-md-color-scheme="slate"] .fb__book { background: #2a2d33; }
 [data-md-color-scheme="slate"] .fb__btn { color: #7ab0ff; background: transparent; border-color: #7ab0ff; }
 [data-md-color-scheme="slate"] .fb__btn:hover:not(:disabled) { background: #1f2c44; }
+
+/* ---- 1st Edition celebration banner ---- */
+.first-ed {
+    position: relative; margin: 14px 0 18px; padding: 18px 16px; text-align: center; cursor: pointer;
+    background: linear-gradient(135deg, #fff4c2, #ffe0ec 50%, #dcebff); border: 3px dashed #f5a623; border-radius: 14px;
+    color: #222;
+}
+.first-ed__badge {
+    display: inline-block; padding: 3px 16px; font-size: 0.8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: #fff; background: #e94f8a; border-radius: 999px; transform: rotate(-2deg);
+    animation: first-ed-wiggle 2.4s ease-in-out infinite;
+}
+.first-ed__title { margin: 8px 0 2px; font-size: 1.7rem; font-weight: 700; }
+.first-ed__sub { font-size: 0.8rem; opacity: .85; }
+.first-ed::before, .first-ed::after { content: "\2605"; position: absolute; top: 10px; font-size: 1.3rem; color: #f5a623; }
+.first-ed::before { left: 14px; } .first-ed::after { right: 14px; }
+@keyframes first-ed-wiggle { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .first-ed__badge { animation: none; } }
+[data-md-color-scheme="slate"] .first-ed { background: linear-gradient(135deg, #4a3f12, #4a2236 50%, #1c3550); color: #f0f0f0; border-color: #c98a1b; }
