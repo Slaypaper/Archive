@@ -2,6 +2,7 @@
    Nothing about the password is stored. Signing in unlocks an encrypted private key (lock-data.js);
    a wrong password or secret word simply fails to decrypt it. The same key opens the encrypted newspaper scans. */
 (function () {
+  var SCRIPT_SRC = document.currentScript && document.currentScript.src;   // used to find assets/logo.svg
   var KEY = "archive_session";
   var UNLOCK_MS = 3 * 60 * 1000;   // stays unlocked for 3 minutes (from sign-in) unless Lock is clicked
   var MIN_LOADING_MS = 1500;
@@ -86,6 +87,7 @@
   var STEPS = [[0, "Checking credentials..."], [0.4, "Unlocking the archive..."], [0.8, "Almost there..."]];
   function showProgress(card, done) {
     card.innerHTML =
+      (SCRIPT_SRC ? '<img class="archive-login__logo" src="' + new URL("../assets/logo.svg", SCRIPT_SRC).href + '" alt="">' : '') +
       '<h1>Authorizing</h1>' +
       '<p class="archive-login__status">' + STEPS[0][1] + '</p>' +
       '<div class="archive-login__bar"><div class="archive-login__fill"></div></div>';
@@ -106,6 +108,7 @@
     overlay.id = "archive-login";
     overlay.innerHTML =
       '<form class="archive-login__card" autocomplete="off">' +
+      (SCRIPT_SRC ? '<img class="archive-login__logo" src="' + new URL("../assets/logo.svg", SCRIPT_SRC).href + '" alt="">' : '') +
       '<h1>Slaypaper Archive</h1>' +
       '<p>Enter the password and the secret word to open the archive.</p>' +
       '<label>Password<input name="password" type="password" autocomplete="current-password" required autofocus></label>' +
