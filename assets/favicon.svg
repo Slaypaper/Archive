@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Slaypaper">
+  <style>.s{stroke:#111}@media (prefers-color-scheme:dark){.s{stroke:#fff}}</style>
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M49.0 34.5 L52.2 42.6 L60.9 43.1 L54.1 48.7 L56.3 57.1 L49.0 52.4 L41.7 57.1 L43.9 48.7 L37.1 43.1 L45.8 42.6Z" fill="#000" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g class="s" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g mask="url(#gap)">
+      <rect x="8" y="7" width="42" height="46" rx="2.5"/>
+      <path d="M15 18H43" stroke-width="4.6"/>
+      <path d="M15 26H43" stroke-width="2"/>
+      <path d="M15 34H25M15 40H25M15 46H25"/>
+      <path d="M32 34H43M32 40H43"/>
+    </g>
+    <path d="M49.0 34.5 L52.2 42.6 L60.9 43.1 L54.1 48.7 L56.3 57.1 L49.0 52.4 L41.7 57.1 L43.9 48.7 L37.1 43.1 L45.8 42.6Z"/>
+  </g>
+</svg>
