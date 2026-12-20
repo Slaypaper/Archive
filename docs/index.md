@@ -13,9 +13,9 @@ This is the Slaypaper Archive, the home for Slaypaper's records, entries and ref
 | ----------------- | ----------------------------------------- |
 | Name | Slaypaper Archive |
 | Organization | Slaypaper |
-| Current Version | v1 Hydrogen |
+| Current Version | v1.3 Hydrogen |
 | Status | New. This is the first page, and more entries are coming |
-| Last Updated | December 19, 2026 |
+| Last Updated | December 20, 2026 |
 
 [See Version and Details](versions.md){ .md-button .md-button--primary }
 

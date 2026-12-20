@@ -1,6 +1,6 @@
 ---
 title: Versions
-date: 2026-12-19
+date: 2026-12-20
 ---
 
 # Versions
@@ -9,27 +9,23 @@ This page lists every version of the Slaypaper Archive and what each one include
 
 ### Current Version
 
-**v1 Hydrogen**
+**v1.3 Hydrogen**
 
 |  |  |
 | ----------------- | ----------------------------------------- |
-| Version | v1 |
+| Version | v1.3 |
 | Codename | Hydrogen |
-| Release Date | December 19, 2026 |
+| Release Date | December 20, 2026 |
 | Status | Current |
 
-### What's in v1 Hydrogen
+### What's in v1.3 Hydrogen
 
-- The first release of the Slaypaper Archive.
-- A welcome page with details about the Archive.
-- This Versions page.
-- Search, sidebar navigation and last-updated dates on every page.
-- Settings (the gear button in the header) with dark mode and a font choice.
+- Added the early editions to the Archive.
 
 ### Version History
 
-| Version | Codename | Release Date |
-| ------- | -------- | ------------ |
-| v1 | Hydrogen | December 19, 2026 |
+| Version | Codename | Release Date | Summary |
+| ------- | -------- | ------------ | ------- |
+| v1 | Hydrogen | December 19, 2026 | The first release: a welcome page, this Versions page, search, and settings with dark mode. |
 
 [Back to the main page](index.md)
