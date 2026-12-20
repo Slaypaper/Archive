@@ -12,9 +12,14 @@ theme:
     - navigation.expand
     - toc.integrate
 
+hooks:
+  - hooks/newspapers.py
+
 nav:
   - index.md
   - versions.md
+  - Newspapers:
+    - newspapers/index.md
 
 markdown_extensions:
   - pymdownx.details
@@ -34,6 +39,8 @@ extra_css:
 
 extra_javascript:
   - javascripts/settings.js
+  - javascripts/page-flip.browser.js
+  - javascripts/flipbook.js
 
 extra:
   generator: false
