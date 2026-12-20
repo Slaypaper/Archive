@@ -107,3 +107,35 @@ body, input, select, textarea, kbd, code, pre, .md-typeset, .md-nav, .md-header,
 @keyframes first-ed-wiggle { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .first-ed__badge { animation: none; } }
 [data-md-color-scheme="slate"] .first-ed { background: linear-gradient(135deg, #4a3f12, #4a2236 50%, #1c3550); color: #f0f0f0; border-color: #c98a1b; }
+
+/* ---- Sign-in gate ---- */
+html:not(.archive-authed) .md-container,
+html:not(.archive-authed) .md-header { visibility: hidden; }
+#archive-login {
+    position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+    background: #fff; padding: 16px;
+}
+.archive-login__card {
+    width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 8px; padding: 20px;
+    border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.08); color: #222;
+}
+.archive-login__card h1 { margin: 0; font-size: 1.15rem; text-align: center; }
+.archive-login__card p { margin: 0 0 4px; color: #555; font-size: 0.75rem; text-align: center; }
+.archive-login__card label { display: flex; flex-direction: column; gap: 3px; font-size: 0.75rem; }
+.archive-login__card input { padding: 6px 8px; font-size: 0.85rem; border: 1px solid #bbb; border-radius: 4px; }
+.archive-login__card button { padding: 8px; font-size: 0.85rem; color: #fff; background: #1a73e8; border: 0; border-radius: 4px; cursor: pointer; }
+.archive-login__card button:disabled { opacity: .6; cursor: default; }
+.archive-login__error { min-height: 1.1em; font-size: 0.75rem; color: #c62828; }
+.archive-login__status { text-align: center; }
+.archive-login__bar { height: 6px; background: #e3e3e3; border-radius: 3px; overflow: hidden; }
+.archive-login__fill { width: 0; height: 100%; background: #1a73e8; }
+#archive-signout {
+    margin-left: 8px; padding: 1px 6px; font-size: 0.6rem; line-height: 1.4; color: inherit;
+    background: transparent; border: 1px solid currentColor; border-radius: 3px; cursor: pointer;
+}
+.fb__loading { text-align: center; font-size: 0.9rem; opacity: .75; padding: 40px 0; }
+[data-md-color-scheme="slate"] #archive-login { background: #16181d; }
+[data-md-color-scheme="slate"] .archive-login__card { background: #1d2026; border-color: #3a3f48; color: #e6e6e6; }
+[data-md-color-scheme="slate"] .archive-login__card p { color: #b5b9c0; }
+[data-md-color-scheme="slate"] .archive-login__card input { background: #16181d; color: #e6e6e6; border-color: #4a505a; }
+[data-md-color-scheme="slate"] .archive-login__bar { background: #353a43; }
